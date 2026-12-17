@@ -26,15 +26,17 @@ import (
 )
 
 var (
-	cmdGetPubkey       = appCmd{0x01, "cmdGetPubkey", tkeyclient.CmdLen1}
-	rspGetPubkey       = appCmd{0x02, "rspGetPubkey", tkeyclient.CmdLen128}
-	cmdSetSize         = appCmd{0x03, "cmdSetSize", tkeyclient.CmdLen32}
-	rspSetSize         = appCmd{0x04, "rspSetSize", tkeyclient.CmdLen4}
-	cmdSignData        = appCmd{0x05, "cmdSignData", tkeyclient.CmdLen128}
-	rspSignData        = appCmd{0x06, "rspSignData", tkeyclient.CmdLen4}
-	cmdGetSig          = appCmd{0x07, "cmdGetSig", tkeyclient.CmdLen1}
-	rspGetSig          = appCmd{0x08, "rspGetSig", tkeyclient.CmdLen128}
-	cmdGetNameVersion  = appCmd{0x09, "cmdGetNameVersion", tkeyclient.CmdLen1}
+	cmdGetPubkey = appCmd{0x01, "cmdGetPubkey", tkeyclient.CmdLen1}
+	rspGetPubkey = appCmd{0x02, "rspGetPubkey", tkeyclient.CmdLen128}
+	cmdSetSize   = appCmd{0x03, "cmdSetSize", tkeyclient.CmdLen32}
+	rspSetSize   = appCmd{0x04, "rspSetSize", tkeyclient.CmdLen4}
+	cmdSignData  = appCmd{0x05, "cmdSignData", tkeyclient.CmdLen128}
+	rspSignData  = appCmd{0x06, "rspSignData", tkeyclient.CmdLen4}
+	cmdGetSig    = appCmd{0x07, "cmdGetSig", tkeyclient.CmdLen1}
+	rspGetSig    = appCmd{0x08, "rspGetSig", tkeyclient.CmdLen128}
+	// Deprecated: Use tkeyclient's standardised implementation instead.
+	cmdGetNameVersion = appCmd{0x09, "cmdGetNameVersion", tkeyclient.CmdLen1}
+	// Deprecated: Use tkeyclient's standardised implementation instead.
 	rspGetNameVersion  = appCmd{0x0a, "rspGetNameVersion", tkeyclient.CmdLen32}
 	cmdGetFirmwareHash = appCmd{0x0b, "cmdGetFirmwareHash", tkeyclient.CmdLen32}
 	rspGetFirmwareHash = appCmd{0x0c, "rspGetFirmwareHash", tkeyclient.CmdLen128}
@@ -93,6 +95,10 @@ func (s Signer) Close() error {
 
 // GetAppNameVersion gets the name and version of the running app in
 // the same style as the stick itself.
+//
+// Deprecated: Command GET_NAMEVERSION has moved to 0xfd. Kept for backwards
+// compatability and should only be used with tkey-device-signer version 3 an
+// lower. Use tkeyclient's GetAppNameVersion() instead.
 func (s Signer) GetAppNameVersion() (*tkeyclient.NameVersion, error) {
 	id := 2
 	tx, err := tkeyclient.NewFrameBuf(cmdGetNameVersion, id)
